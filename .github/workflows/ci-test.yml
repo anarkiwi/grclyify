@@ -35,4 +35,4 @@ jobs:
           pip3 install 'pysayme>=0.16' && pysayme check --behaviour
       - name: pytest
         run: |
-          pip3 install pytest && pytest -vv -p no:pysayme .
+          pip3 install pytest pytest-xdist && pytest -vv -n auto --dist=worksteal -p no:pysayme .
