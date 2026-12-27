@@ -32,7 +32,7 @@ jobs:
           restore-keys: pysayme-${{ runner.os }}-
       - name: pysayme
         run: |
-          pip3 install 'pysayme>=0.15' && pysayme check --behaviour
+          pip3 install 'pysayme>=0.16' && pysayme check --behaviour
       - name: pytest
         run: |
           pip3 install pytest && pytest -vv -p no:pysayme .
