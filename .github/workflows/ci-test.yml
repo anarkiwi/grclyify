@@ -25,6 +25,14 @@ jobs:
       - name: black
         run: |
           pip3 install black && black . --check
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/pysayme
+          key: pysayme-${{ runner.os }}-${{ hashFiles('pyproject.toml') }}
+          restore-keys: pysayme-${{ runner.os }}-
+      - name: pysayme
+        run: |
+          pip3 install 'pysayme>=0.16' && pysayme check --behaviour
       - name: pytest
         run: |
-          pip3 install pytest && pytest -vv .
+          pip3 install pytest && pytest -vv -p no:pysayme .
